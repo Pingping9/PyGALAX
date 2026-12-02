@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PyGALAX"
+description = "Geospatial Analysis Leveraging AutoML and eXplainable AI"
+keywords = ["geographically weighted regression", "explainable AI", "AutoML", "SHAP", "spatial analysis"]
+readme = "README.md"
+dynamic = ["version"]
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Pingping Wang" }, { name = "Yihong Yuan" }, { name = "Lingcheng Li" }, { name = "Yongmei Lu" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "numpy>=1.22",
+  "pandas>=1.5",
+  "scikit-learn>=1.6.1",
+  "joblib>=1.2",
+  "shap>=0.47.2",
+  "flaml[automl]>=2.3.4",
+  "libpysal>=4.7",
+  "esda>=2.5.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+examples = ["rdata>=0.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["PyGALAX"]
+
+[tool.setuptools.dynamic]
+version = {attr = "PyGALAX.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/Pingping9/PyGALAX"
+Issues = "https://github.com/Pingping9/PyGALAX/issues"
